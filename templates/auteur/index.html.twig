@@ -3,16 +3,23 @@
 {% block title %}Liste des auteurs{% endblock %}
 
 {% block body %}
-<div class="liste-auteurs">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-    <a href="{{ path('app_auteur_nouveau') }}">Ajouter un auteur</a>
-    {% for auteur in auteurs %}
-        <div class="liste-auteurs__card-auteur">
-            <h2>{{ auteur.prenom }} {{ auteur.nom }}</h2>
-            <p><em>{{ auteur.nationalite }}</em></p>
-            <a href="{{ path('app_detail_auteur', { id: auteur.id }) }}">Lire la biographie</a>
-        </div>
-    {% endfor %}
 
+<div class="custom-container">
+    <div class="liste-auteurs blurry-bubble">
+        <h1>Liste des auteurs</h1>
+        <p>{{ auteurs|length }} auteur(s) disponible(s)</p>
+        <a href="{{ path('app_auteur_nouveau') }}" class="btn btn-primary mb-4">Ajouter un auteur</a>
+        <div class="row">
+            {% for auteur in auteurs %}
+            <div class="col-12 col-md-4 my-4">
+                <div class="liste-auteurs__card-auteur">
+                    <h2>{{ auteur.prenom }} {{ auteur.nom }}</h2>
+                    <p><em>{{ auteur.nationalite }}</em></p>
+                    <a href="{{ path('app_detail_auteur', { id: auteur.id }) }}" class="text-decoration-none">Lire la biographie</a>
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
 </div>
 {% endblock %}
