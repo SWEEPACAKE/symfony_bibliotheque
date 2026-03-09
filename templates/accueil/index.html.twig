@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello AccueilController!{% endblock %}
+
+{% block body %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {# Ajoute une feuille de style en plus de celles du parent #}
+    <link rel="stylesheet" href="/css/accueil.css">
+{% endblock %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Hello {{ controller_name }}! ✅</h1>
+
+    This friendly message is coming from:
+    <ul>
+        <li>Your controller at <code>/home/nicolas/wsldev/projects/premier_projet/src/Controller/AccueilController.php</code></li>
+        <li>Your template at <code>/home/nicolas/wsldev/projects/premier_projet/templates/accueil/index.html.twig</code></li>
+    </ul>
+
+</div>
+{% endblock %}

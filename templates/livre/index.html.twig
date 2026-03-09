@@ -1,0 +1,21 @@
+{# templates/livre/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Notre Bibliothèque{% endblock %}
+
+{% block body %}
+    <h1>Notre Bibliothèque</h1>
+    <p>{{ livres|length }} livre(s) disponible(s)</p>
+
+    <a href="{{ path('app_livre_nouveau') }}">Ajouter un livre</a>
+    {% for livre in livres %}
+        <div>
+            <h2>{{ livre.titre }}</h2>
+            <p>{{ livre.auteur.prenom }} {{ livre.auteur.nom }} — {{ livre.annee }}</p>
+            <p><em>{{ livre.genre }}</em></p>
+            <a href="{{ path('app_livre_detail', { id: livre.id }) }}">
+                Voir le détail
+            </a>
+        </div>
+    {% endfor %}
+{% endblock %}

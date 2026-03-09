@@ -1,0 +1,22 @@
+{# templates/livre/detail.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block body %}
+<div class="livre-detail">
+    <a class="livre-detail__lien--retour" href="{{ path('app_livres') }}">← Retour à la liste</a>
+
+    <h1 class="livre-detail__titre">{{ livre.titre }}</h1>
+
+    <div class="livre-detail__meta">
+        <p><strong>Auteur :</strong> {{ livre.auteur.prenom }} {{ livre.auteur.nom }}</p>
+        <p><strong>Année :</strong> {{ livre.annee }}</p>
+        <p><strong>Genre :</strong> {{ livre.genre }}</p>
+    </div>
+
+    <div class="livre-detail__resume">
+        {{ livre.resume }}
+    </div>
+</div>
+{% endblock %}

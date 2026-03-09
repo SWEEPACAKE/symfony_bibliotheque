@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+{{ auteur.prenom }} {{ auteur.nom }}
+{% endblock %}
+
+{% block body %}
+
+<div class="detail-auteur">
+    <a class="detail-auteur__retour-liste" href="{{ path('app_auteurs') }}">Retour à la vue liste</a>
+    <h2 class="detail-auteur__nom">{{ auteur.prenom }} {{ auteur.nom }}</h2>
+    <p><em>{{ auteur.nationalite }}</em></p>
+    <p><em>{{ auteur.dateNaissance | date('d/m/Y') }}</em></p>
+    <p>{{ auteur.biographie }}</p>
+</div>
+{% endblock %}

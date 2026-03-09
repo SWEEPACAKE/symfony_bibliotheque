@@ -1,0 +1,32 @@
+{# templates/auteur/nouveau.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau livre{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <h1>Ajouter un livre</h1>
+        <div class="formulaire w-50">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        {{ form_row(form.titre) }}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        {{ form_row(form.annee) }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        {{ form_row(form.genre) }}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        {{ form_row(form.auteur) }}
+                    </div>
+                </div>
+                {{ form_row(form.resume) }}
+                <button type="submit" class="btn btn-primary mt-3">Enregistrer</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
